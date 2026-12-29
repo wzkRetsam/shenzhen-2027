@@ -87,7 +87,7 @@ article .dot{width:10px;height:10px;background:#cd361d;box-shadow:0 0 0 5px #ffe
 article details:not(:last-child):before{content:"";position:absolute;left:calc(var(--pad) + var(--time) + var(--gap) + 4.5px);top:32px;bottom:-45px;width:1px;background:#efd9c8;z-index:1;pointer-events:none}
 article .info{background:none;padding:0;margin:0 18px 17px var(--indent);color:#634e43;font-size:15px;line-height:1.6}
 .chips{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:10px 0 0}
-.info .chips a,.chips button{display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:5px 13px;font:600 14px/1.3 system-ui;border-radius:24px;background:#fff2e6;color:#b93418;border:1px solid #fac8ac;margin:0}
+.chips button{display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:5px 13px;font:600 14px/1.3 system-ui;border-radius:24px;background:#fff2e6;color:#b93418;border:1px solid #fac8ac;margin:0}
 .chips button{color:#513b33;background:#fffefd;border-color:#e8dcd3}
 .chips button:active,.chips a:active{transform:scale(.96)}
 .chips svg{width:16px;height:16px}
@@ -130,7 +130,7 @@ article details:not(:last-child):before{top:26px;bottom:-38px}
 article .info{margin-right:12px;font-size:14px}
 article .panel[data-kind=dish]{margin-left:calc(28px - var(--indent));position:relative;z-index:2;background:#fffefd}
 .bar h2:after{width:32px;height:30px}
-.info .chips a,.chips button{padding:6px 10px;font-size:13px}
+.chips button{padding:6px 10px;font-size:13px}
 #comments{padding-inline:16px}
 #comments .entry .pair{gap:3px}
 #comments .entry button{padding:6px 11px}
@@ -170,13 +170,12 @@ const days=[["12.30","周三","接风","火锅接风夜",[["14:00","宝安机场
 const previousTopics={"01.02 · 直接去前海印里":"01.02 · 前往海雅缤纷城","01.02 · 星聚会 KTV":"01.02 · 纯K（宝安海雅缤纷城店）","01.02 · 前海印里晚餐":"01.02 · 粤陈记·煲仔粥（南山来福士店）"};
 const $=s=>document.querySelector(s),tabs=$('.tabs'),modal=$('#personal');
 const extras={
-'宝安机场接机':'先在群里发航站楼和出口编号。地图按 T3 搜索，以实际到达航站楼为准。',
+'宝安机场接机':'先在群里发航站楼和出口编号。以实际到达航站楼为准。',
 '水牛奶皇后糖水铺':'推荐点一碗姜撞奶、一份水牛奶紫米大满贯，大家分着吃。',
 '南山市场买菜':'先买蔬菜和饮料，最后买鲜肉。顺便给明天的跨年晚餐备点菜。',
 '水贝慢慢逛':'先在水贝金座碰头。分头逛的话，16:50 回到同一个入口集合。',
 '南油逛街':'先逛 110 栋，再看大家体力去附近几栋。喜欢的款式可以记下楼层和档口号，方便回头找。'
 };
-const places={'肥宏柠檬粿条':'肥宏柠檬粿条','水牛奶皇后糖水铺':'水牛奶皇后糖水铺 南山店'};
 let active=0;
 const expanded=days.map(()=>new Set());
 function sync(){
@@ -186,12 +185,6 @@ function sync(){
 }
 $('article').addEventListener('toggle',sync,true);
 $('#all').onclick=()=>{const open=$('#all').textContent==='全部展开';document.querySelectorAll('article details').forEach(el=>el.open=open);sync()};
-function amap(place){
- if(!place)return '';
- const url=new URL('https://uri.amap.com/search');
- url.search=new URLSearchParams({keyword:place,city:'深圳',view:'map',src:'sz2027',callnative:'1'});
- return '<a aria-label="高德地图 · '+esc(place)+'" target="_blank" rel="noopener noreferrer" href="'+url.href+'"><svg width="17" height="19" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 21S2 13 2 9a8 8 0 1 1 16 0c0 4-8 12-8 12Z"/><circle cx="10" cy="9" r="2.5"/></svg>地图</a>';
-}
 
 const base='https://kxjpxhldzairxjthnzfr.supabase.co',key='sb_publishable_VcmzskbV4cGEjN1TVEadug_QVF9UbL6';
 
@@ -369,7 +362,7 @@ refresh();connect();if(!nick)ask();
 
 days.forEach(([date,week,name],i)=>{const b=document.createElement('button');b.innerHTML='<b>'+date+'</b>'+week+'·'+name;b.onclick=()=>{const pinned=tabs.getBoundingClientRect().top<=1;select(i);if(pinned)tabs.scrollIntoView()};tabs.append(b)});
 function select(i){active=i;const [date,week,name,title,rows]=days[i];Array.from(tabs.children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j));$('#day').textContent='DAY 0'+(i+1)+'　/　'+week;$('.bar h2').textContent=title;
-$('article').innerHTML=rows.map(([t,n,d,m],j)=>'<details'+(expanded[i].has(j)?' open':'')+'><summary><time>'+t+'</time><span class="dot"></span><b>'+n+'</b></summary><div class="info"><p>'+d+'</p>'+(extras[n]?'<p>'+extras[n]+'</p>':'')+'<div class="chips">'+amap(places[n]||m)+'<button data-comments="'+j+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a9 8.5 0 0 1-12.6 7.8L3 21l1.5-5A9 8.5 0 1 1 21 11.5Z"/></svg>留言<span data-count="'+j+'"></span></button></div>'+sectionPanel(n,j)+'</div></details>').join('');
+$('article').innerHTML=rows.map(([t,n,d,m],j)=>'<details'+(expanded[i].has(j)?' open':'')+'><summary><time>'+t+'</time><span class="dot"></span><b>'+n+'</b></summary><div class="info"><p>'+d+'</p>'+(extras[n]?'<p>'+extras[n]+'</p>':'')+'<div class="chips"><button data-comments="'+j+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a9 8.5 0 0 1-12.6 7.8L3 21l1.5-5A9 8.5 0 1 1 21 11.5Z"/></svg>留言<span data-count="'+j+'"></span></button></div>'+sectionPanel(n,j)+'</div></details>').join('');
 sync();paint();
 $('#prev').style.visibility=i?'visible':'hidden';$('#next').textContent=i===4?'回到第一天 ↺':'后一天 →';}
 function shift(n){select((active+n+5)%5);tabs.scrollIntoView({block:'start'})}
