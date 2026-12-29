@@ -74,8 +74,70 @@ nav #me{max-width:22vw}
 nav #todo{min-height:36px}
 }
 @media(max-width:360px){nav button{font-size:12px;padding:3px 5px}nav #share{width:30px}nav #me{max-width:21vw}}
+
+body{background:#fff7ec}
+article{padding:0;border:0;background:none;box-shadow:none;--pad:20px;--time:60px;--gap:14px;--indent:calc(var(--pad) + var(--time) + var(--gap)*2 + 10px)}
+article details{position:relative;background:#fffefd;border:1px solid #f2e4d7;border-radius:17px;margin:10px 0;color:#38241f;box-shadow:0 2px 5px #7c381204}
+article summary{grid-template-columns:var(--time) 10px 1fr 18px;gap:var(--gap);padding:12px var(--pad);min-height:64px}
+article summary b{line-height:1.45;overflow-wrap:anywhere}
+article summary time{font:bold 19px/1.2 system-ui;font-variant-numeric:tabular-nums;color:#c53820}
+article [open]>summary b{color:inherit}
+article summary:focus-visible{outline:2px solid #c54b31;outline-offset:-3px;border-radius:16px}
+article .dot{width:10px;height:10px;background:#cd361d;box-shadow:0 0 0 5px #ffe9dd;z-index:1}
+article details:not(:last-child):before{content:"";position:absolute;left:calc(var(--pad) + var(--time) + var(--gap) + 4.5px);top:32px;bottom:-45px;width:1px;background:#efd9c8;z-index:1;pointer-events:none}
+article .info{background:none;padding:0;margin:0 18px 17px var(--indent);color:#634e43;font-size:15px;line-height:1.6}
+.chips{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:10px 0 0}
+.info .chips a,.chips button{display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:5px 13px;font:600 14px/1.3 system-ui;border-radius:24px;background:#fff2e6;color:#b93418;border:1px solid #fac8ac;margin:0}
+.chips button{color:#513b33;background:#fffefd;border-color:#e8dcd3}
+.chips button:active,.chips a:active{transform:scale(.96)}
+.chips svg{width:16px;height:16px}
+.info .shortcut{margin-top:10px}
+.bar{position:relative}
+.bar>div{flex:1}
+.bar h2{display:flex;align-items:center;gap:8px;line-height:1.3}
+.bar h2:after{content:"";display:block;flex:none;width:43px;height:37px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2060%2048%22%3E%3Cpath%20fill%3D%22%23779543%22%20d%3D%22M30%2011Q38-3%2052%205Q44%2016%2030%2011%22%2F%3E%3Cellipse%20cx%3D%2229%22%20cy%3D%2228%22%20rx%3D%2221%22%20ry%3D%2217%22%20fill%3D%22%23ffa039%22%2F%3E%3Cpath%20d%3D%22M20%2026q2-4%204%200m9%200q2-4%204%200m-11%203q3%204%206%200%22%20stroke%3D%22%23552c19%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M6%204l2%206%205%202-5%202-2%206-2-6-4-2%204-2zm49%2023%202%205%203%202-3%201-2%206-1-6-4-1%204-2z%22%20fill%3D%22%23e9ac27%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+body:has(#comments[open]){overflow:hidden}
+#comments{margin:auto auto 0;padding:12px 20px max(16px,env(safe-area-inset-bottom));width:min(100%,540px);max-width:100%;max-height:85dvh;overflow:hidden;border-radius:24px 24px 0 0;background:#fffefd;color:#362822}
+#comments[open]{display:flex;flex-direction:column}
+#comments:before{content:'';width:44px;height:5px;border-radius:4px;background:#ddd6d2;margin:0 auto 15px;flex:none}
+#comments::backdrop{background:#22181173}
+#comments h2{font-size:21px;line-height:1.45}
+#comments small{letter-spacing:0;color:#877870;font-weight:500;font-size:14px}
+#comments .panel{min-height:0;display:flex;flex-direction:column;border:0;padding:0;margin:8px 0 0}
+#comments h3{display:none}
+#comments .records{overflow:auto;overscroll-behavior:contain;min-height:0;max-height:46dvh}
+#comments .card{padding:14px 4px 14px 52px;position:relative;margin:0;background:none;border-radius:0}
+#comments .card+.card{border-top:1px solid #efe6df}
+#comments .card i{font-size:14px;font-weight:600;color:#52433e}
+#comments .card b{display:inline-block;font-size:16px;font-weight:400;margin-top:5px;white-space:pre-wrap}
+#comments .avatar{position:absolute;left:0;top:14px;background:#fff0d3;border-radius:50%;width:40px;height:40px;display:grid;place-items:center;font-size:24px}
+#comments .muted{text-align:center;padding:32px 0}
+#comments .entry{display:flex;align-items:flex-end;flex:none;border-top:1px solid #f0e6df;padding-top:12px;margin:0}
+#comments textarea{flex:1;resize:none;min-height:46px;background:#f7f5f3;border:1px solid #eee7e0;border-radius:14px;font-size:16px}
+#comments .entry .pair{flex:none}
+#comments .entry button{min-height:46px}
+#comments button{float:none;width:auto}
+#comments .actions button{background:none;color:#a44c33;padding:0 8px;min-height:30px}
+#sheetClose{position:absolute;right:12px;top:24px;width:44px!important}
+#comments h2{padding-right:38px}
+#comments #toast{bottom:84px}
+#music[hidden]{display:none}
+@media(max-width:740px){
+article{--pad:13px;--time:45px;--gap:9px}
+article summary{min-height:52px;padding-block:11px}
+article summary time{font-size:15px}
+article details:not(:last-child):before{top:26px;bottom:-38px}
+article .info{margin-right:12px;font-size:14px}
+article .panel[data-kind=dish]{margin-left:calc(28px - var(--indent));position:relative;z-index:2;background:#fffefd}
+.bar h2:after{width:32px;height:30px}
+.info .chips a,.chips button{padding:6px 10px;font-size:13px}
+#comments{padding-inline:16px}
+#comments .entry .pair{gap:3px}
+#comments .entry button{padding:6px 11px}
+}
+@media(max-width:365px){.bar h2:after{display:none}article{--pad:10px;--gap:6px}.chips{gap:6px}#comments .entry{flex-wrap:wrap}#comments textarea{min-width:150px}}
 </style>
-<header><div class="wrap"><nav><span>✦ 好友出游手册</span><button id="share" aria-label="分享行程"><svg width="16" height="16" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M10 12V2M5 7l5-5 5 5M3 10v7h14v-7"/></svg><span>分享行程</span></button><button id="me" aria-label="设置昵称">设置昵称</button><button id="mine">我的留言</button><button id="todo">待我填写<span id="badge"></span></button></nav>
+<header><div class="wrap"><nav><span>✦ 好友出游手册</span><button id="share" aria-label="分享行程"><svg width="16" height="16" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M10 12V2M5 7l5-5 5 5M3 10v7h14v-7"/></svg><span>分享行程</span></button><button id="music" hidden aria-label="播放背景音乐">♫</button><button id="me" aria-label="设置昵称">设置昵称</button><button id="mine">我的留言</button><button id="todo">待我填写<span id="badge"></span></button></nav>
 <section><div><strong>HAPPY NEW YEAR 2027</strong><h1>深圳跨年局</h1><div class="ticket">2026.12.30　—　2027.01.03　✦　深港五日</div></div>
 <svg class="poster" viewBox="0 0 500 310" role="img" aria-label="烟花下，两只戴着派对帽的橘子手拉手迎新年">
 <defs>
@@ -101,14 +163,14 @@ nav #todo{min-height:36px}
 <use href="#orange" transform="translate(153 179) rotate(-11)"/><use href="#orange" transform="translate(346 170) rotate(12) scale(-1 1)"/>
 <path d="M131 27l-10-13M290 30l10-19M472 238l10-10M23 202l-11-5" stroke="#ffda66" stroke-width="7"/>
 </svg></section></div></header><main><div class="tabs" aria-label="选择日期"></div><dialog id="identity"><button aria-label="关闭" onclick="this.parentElement.close()">×</button><small>深圳跨年局 · 2027</small><h2>怎么称呼你？</h2><p>昵称保存在这台设备上。留言和菜单公开可见，请用不同的昵称，别填写私人信息。</p><form id="intro"><input required maxlength="16" name="nick" placeholder="你的昵称" aria-label="昵称"><button>加入跨年局</button></form></dialog>
-<div class="bar"><div><small id="day"></small><h2></h2></div><button class="pack">☑ 随身清单</button></div><div class="tools"><span>轻点行程查看详情</span><button id="all">全部展开</button></div><article></article><aside><button id="prev">← 前一天</button><button id="next">后一天 →</button></aside><dialog id="drawer" aria-labelledby="drawerTitle"><button aria-label="关闭" onclick="this.parentElement.close()">×</button><small id="drawerNick"></small><h2 id="drawerTitle">待我填写</h2><div id="feed"></div></dialog><button id="status">连接中…</button><footer>✦　新年大吉，常见常聚　✦</footer></main>
+<div class="bar"><div><small id="day"></small><h2></h2></div><button class="pack">☑ 随身清单</button></div><div class="tools"><span>轻点行程查看详情</span><button id="all">全部展开</button></div><article></article><aside><button id="prev">← 前一天</button><button id="next">后一天 →</button></aside><dialog id="comments" aria-labelledby="commentTitle"><button id="sheetClose" aria-label="关闭留言">×</button><h2 id="commentTitle"></h2><small id="noteCount"></small></dialog><dialog id="drawer" aria-labelledby="drawerTitle"><button aria-label="关闭" onclick="this.parentElement.close()">×</button><small id="drawerNick"></small><h2 id="drawerTitle">待我填写</h2><div id="feed"></div></dialog><button id="status">连接中…</button><footer>✦　新年大吉，常见常聚　✦</footer></main>
 <dialog id="personal"><button aria-label="关闭" onclick="this.closest('dialog').close()">×</button><h2>随身清单</h2><small>仅在本机保存</small><div id="items"></div></dialog><div id="toast" hidden role="status"></div>
 <script>
 const days=[["12.30","周三","接风","火锅接风夜",[["14:00","宝安机场接机","落地后群里报个平安，取完行李再碰头","深圳宝安国际机场T3航站楼"],["15:00","回南山的家","先放行李，稍微歇一会儿"],["15:30","水牛奶皇后糖水铺","几个人分着尝，给火锅留点肚子","水牛奶皇后糖水铺南山店"],["16:30","南山市场买菜","鲜切牛肉、牛筋丸、白萝卜，别忘了沙茶酱","南山市场"],["17:30","一起备菜","洗菜、摆盘、调蘸料"],["18:30","潮汕牛肉火锅","第一轮先涮吊龙！"],["20:00","客厅游戏局","马力欧派对、疯狂兔子、UNO，输家洗碗"]]],["12.31","周四","跨年","水贝淘金，回家跨年",[["10:30","出发去万象天地","睡个懒觉再出门","万象天地"],["11:00","肥宏柠檬粿条","早午餐，吃完逛逛街、买杯喝的"],["12:30","地铁去水贝","高新园乘 1 号线，老街换 3 号线","高新园地铁站"],["13:30","水贝慢慢逛","挑喜欢的款式，问清克重、工费和总价","水贝金座"],["16:30","返回南山","提前返程，给采购和做饭留时间"],["17:45","采购晚餐食材","按大家填写的菜单对照采购，提前买过的就跳过","南山市场"],["18:30","厨神争霸赛","一人一道拿手菜。填好菜名和配料，看看谁来掌勺！"],["20:00","跨年大餐","一起开饭，给每道拿手菜拍张照。"],["21:30","客厅跨年派对","Switch、喝点饮料、吉他弹唱"],["23:30","准备倒数","交换礼物待定，先把合照机位摆好。"],["00:00","新年快乐！","2027 年的第一张合照，一起拍！"]]],["01.01","周五","露营","新年第一场露营",[["10:00","自然醒","新年第一天，慢慢来。"],["10:30","潮汕传统白粥","杂咸、煎蛋、卤味"],["11:30","逛前海山姆","野餐选麻薯、烤鸡、水果、饮料，再带几样晚餐用的快手菜。","山姆会员商店前海店"],["12:45","回家放好食材","按包装要求冷藏或冷冻快手菜，带上露营装备再出门。"],["13:15","出发去深圳湾公园","导航到日出剧场，先确认天气和帐篷区开放情况。","深圳湾公园日出剧场"],["13:45","搭建营地","在开放的指定帐篷区搭帐篷，铺野餐垫、摆桌椅。风雨大就回家玩桌游。"],["14:00","野餐和下午茶","一起分享山姆买的美食。"],["15:00","吉他和桌游","点一首大家都会唱的歌，再开一局桌游。"],["17:30","收营，顺路买海鲜","带走垃圾，收好装备。可以分头买海鲜、回家准备厨房。"],["18:30","回家做海鲜","现买的海鲜搭配山姆快手菜，分工备菜、下锅和摆桌。"],["19:30","新年海鲜家宴","在家开饭，吃完自由活动。"]]],["01.02","周六","唱歌","饮茶、逛南油、唱 K",[["09:30","起床","洗漱准备"],["10:00","出发去海岸城","到天利中央商务广场 A 座 3 楼。","点都德海岸城店"],["10:30","点都德早茶","虾饺、金莎海虾红米肠、凤爪、排骨、叉烧包、蛋挞和干炒牛河，按人数选。","点都德海岸城店"],["12:00","打车去南油","从海岸城直奔服装市场。","南油第一工业区110栋"],["12:15","南油逛街","108–111 栋、荔秀文化街区，买前先问能不能单买、试穿。","南油第一工业区110栋"],["14:45","前往海雅缤纷城","南油站乘地铁 12 号线至新安公园站，从 C1 口出站。","宝安海雅缤纷城"],["15:30","纯K（宝安海雅缤纷城店）","从商场一楼乘电梯到四楼，唱到 18:30。包厢待预约。","纯K(宝安海雅缤纷城店)"],["18:30","前往来福士广场","从新安公园站乘地铁 12 号线回南油站，直达不用换乘。","深圳来福士广场"],["19:15","粤陈记·煲仔粥（南山来福士店）","晚餐吃海鲜粥底火锅，吃完回家准备香港行程。","粤陈记·煲仔粥(南山来福士店)"],["21:00","回家准备过关","确认通行证、签注、上网和支付方式，充好电。"],["22:30","早点休息","明天香港见！"]]],["01.03","周日","香港","香港自由行",[["早上","深圳湾口岸集合","暂定从这里出发，出门前确认通关情况","深圳湾口岸"],["白天","香港一日游","路线待大家一起定，想吃想逛的发到群里"],["晚上","集合返深","提前确认回程交通和口岸时间，别忘了拍大合照"]]]];
 const previousTopics={"01.02 · 直接去前海印里":"01.02 · 前往海雅缤纷城","01.02 · 星聚会 KTV":"01.02 · 纯K（宝安海雅缤纷城店）","01.02 · 前海印里晚餐":"01.02 · 粤陈记·煲仔粥（南山来福士店）"};
 const $=s=>document.querySelector(s),tabs=$('.tabs'),modal=$('#personal');
 const extras={
-'宝安机场接机':'先在群里发航站楼和出口编号。下面按 T3 搜索，以实际到达航站楼为准。',
+'宝安机场接机':'先在群里发航站楼和出口编号。地图按 T3 搜索，以实际到达航站楼为准。',
 '水牛奶皇后糖水铺':'推荐点一碗姜撞奶、一份水牛奶紫米大满贯，大家分着吃。',
 '南山市场买菜':'先买蔬菜和饮料，最后买鲜肉。顺便给明天的跨年晚餐备点菜。',
 '水贝慢慢逛':'先在水贝金座碰头。分头逛的话，16:50 回到同一个入口集合。',
@@ -128,7 +190,7 @@ function amap(place){
  if(!place)return '';
  const url=new URL('https://uri.amap.com/search');
  url.search=new URLSearchParams({keyword:place,city:'深圳',view:'map',src:'sz2027',callnative:'1'});
- return '<a target="_blank" rel="noopener noreferrer" href="'+url.href+'"><svg width="17" height="19" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 21S2 13 2 9a8 8 0 1 1 16 0c0 4-8 12-8 12Z"/><circle cx="10" cy="9" r="2.5"/></svg><span>高德地图 · '+place+'</span>↗</a>';
+ return '<a aria-label="高德地图 · '+esc(place)+'" target="_blank" rel="noopener noreferrer" href="'+url.href+'"><svg width="17" height="19" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 21S2 13 2 9a8 8 0 1 1 16 0c0 4-8 12-8 12Z"/><circle cx="10" cy="9" r="2.5"/></svg>地图</a>';
 }
 
 const base='https://kxjpxhldzairxjthnzfr.supabase.co',key='sb_publishable_VcmzskbV4cGEjN1TVEadug_QVF9UbL6';
@@ -137,22 +199,22 @@ const who=$('#identity'),intro=$('#intro'),statusBtn=$('#status'),url=base+'/res
 let nick='',data=[],busy=false,serial=0,online=false,socket,heart,joined=false,timer;
 try{nick=localStorage.getItem('sz27-name')||''}catch{}
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
-function toast(v){const t=$('#toast');t.textContent=v;t.hidden=false;clearTimeout(timer);timer=setTimeout(()=>t.hidden=true,3600)}
+function toast(v){const t=$('#toast');if(sheet.open)sheet.append(t);t.textContent=v;t.hidden=false;clearTimeout(timer);timer=setTimeout(()=>t.hidden=true,3600)}
 function ask(){intro.elements.nick.value=nick;who.showModal()}
 $('#me').onclick=ask;
 intro.onsubmit=e=>{e.preventDefault();let name=intro.elements.nick.value.trim();if(!name)return;nick=name;try{localStorage.setItem('sz27-name',nick)}catch{}who.close();paint()};
 const stops={dish:[1,'厨神争霸赛']};
 function panel(kind,topic,title){
  const fields=kind==='dish'?'<input name="ingredients" maxlength="180" placeholder="食材，用顿号分隔" aria-label="食材"><input name="memo" maxlength="120" placeholder="备注，比如少辣" aria-label="备注">':'';
- const prompt={dish:'我做什么菜？',note:'写下建议或提醒…'}[kind];
- return '<div class="panel" data-kind="'+kind+'" data-topic="'+topic+'"><h3>'+title+'</h3><div class="records"></div><form class="entry">'+(kind==='note'?'<textarea rows="2" required maxlength="240" name="body" aria-label="留言" placeholder="'+prompt+'"></textarea>':'<input name="body" aria-label="'+prompt+'" maxlength="50" required placeholder="'+prompt+'">')+fields+'<div class="pair"><button type="button" hidden data-cancel>取消编辑</button><button class="submit">'+(kind==='note'?'发留言':'添加拿手菜')+'</button></div></form></div>'
+ const prompt={dish:'我做什么菜？',note:'写条留言…'}[kind];
+ return '<div class="panel" data-kind="'+kind+'" data-topic="'+topic+'"><h3>'+title+'</h3><div class="records"></div><form class="entry">'+(kind==='note'?'<textarea rows="1" required maxlength="240" name="body" aria-label="留言" placeholder="'+prompt+'"></textarea>':'<input name="body" aria-label="'+prompt+'" maxlength="50" required placeholder="'+prompt+'">')+fields+'<div class="pair"><button type="button" hidden data-cancel>取消编辑</button><button class="submit">'+(kind==='note'?'发送':'添加拿手菜')+'</button></div></form></div>'
 }
 const topicOf=(i,n)=>days[i][0]+' · '+n;
 function sectionPanel(n,j){
  let html='';
  for(const [k,[i,name]] of Object.entries(stops))if(n===name)html=panel(k,k,{dish:'一人一道拿手菜'}[k]);
  if(['采购晚餐食材','跨年大餐'].includes(n))html+='<button class="shortcut" data-go="dish">查看菜单和食材 →</button>';
- return html+panel('note',topicOf(active,n),'大家的留言')
+ return html
 }
 function action(r,op,label,picked=false){return '<button data-row="'+r.id+'" data-op="'+op+'" class="'+(picked?'picked':'')+'">'+label+'</button>'}
 function card(r){
@@ -161,7 +223,8 @@ function card(r){
  if(own)buttons=a('edit','编辑')+a('del','删除');
  if(r.kind==='dish')desc=[r.ingredients,r.memo].filter(Boolean).join(' · ')
  const stamp=new Date(r.made_at).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
- return '<div class="card">'+('<i>'+esc(r.nick)+' · '+stamp+'</i><br>')+'<b>'+esc(r.body)+'</b>'+(desc?'<div>'+esc(desc)+'</div>':'')+(buttons?'<div class="actions">'+buttons+'</div>':'')+'</div>'
+ const avatar=r.kind==='note'?'<span class="avatar" aria-hidden="true">'+['🐼','🦊','🐶','🐱','🐰','🐨'][Array.from(r.nick).reduce((v,c)=>v+c.codePointAt(0),0)%6]+'</span>':'';
+ return '<div class="card">'+avatar+('<i>'+esc(r.nick)+' · '+stamp+'</i><br>')+'<b>'+esc(r.body)+'</b>'+(desc?'<div>'+esc(desc)+'</div>':'')+(buttons?'<div class="actions">'+buttons+'</div>':'')+'</div>'
 }
 const drawer=$('#drawer'),feed=$('#feed');
 let mode='todo';
@@ -198,6 +261,30 @@ function updateList(){
  }
  if(feed.innerHTML!==html)feed.innerHTML=html
 }
+const sheet=$('#comments'),drafts=new Map();
+function openComments(j){
+ const name=days[active][4][j][1],topic=topicOf(active,name);
+ $('#commentTitle').textContent=name;
+ const last=sheet.querySelector('.panel');if(last)last.remove();
+ if(!drafts.has(topic)){
+ const host=document.createElement('div');host.innerHTML=panel('note',topic,'留言');
+ drafts.set(topic,host.querySelector('.panel'));
+ }
+ const formPanel=drafts.get(topic);sheet.append(formPanel);
+ paint();sheet.showModal();formPanel.querySelector('.records').scrollTop=0;
+}
+$('#sheetClose').onclick=()=>sheet.close();
+sheet.addEventListener('click',e=>{if(e.target===sheet&&e.clientY<sheet.getBoundingClientRect().top)sheet.close()});
+sheet.addEventListener('close',()=>{if(sheet.contains($('#toast')))document.body.append($('#toast'))});
+sheet.addEventListener('input',e=>{if(e.target.tagName==='TEXTAREA'){e.target.style.height='auto';e.target.style.height=Math.min(104,e.target.scrollHeight+2)+'px'}});
+const bgmUrl='';
+if(bgmUrl){
+ const audio=new Audio(bgmUrl),music=$('#music');audio.loop=true;audio.volume=.4;
+ audio.oncanplay=()=>music.hidden=false;
+ audio.onplay=()=>{music.textContent='Ⅱ';music.setAttribute('aria-label','暂停背景音乐')};
+ audio.onpause=()=>{music.textContent='♫';music.setAttribute('aria-label','播放背景音乐')};
+ music.onclick=()=>audio.paused?audio.play().catch(()=>toast('暂时无法播放')):audio.pause()
+}
 function locateNote(id){
  const row=data.find(r=>r.id===id&&r.kind==='note'&&r.nick===nick);
  if(!row)return;
@@ -206,7 +293,7 @@ function locateNote(id){
  if(j<0)continue;
  drawer.close();if(active!==i)select(i);
  const el=document.querySelectorAll('article details')[j];el.open=true;sync();
- const dest=el.querySelector('[data-row="'+id+'"]')?.closest('.card')||el;
+ openComments(j);const dest=sheet.querySelector('[data-row="'+id+'"]')?.closest('.card')||el;
  dest.scrollIntoView({block:'center'});dest.classList.add('targeted');setTimeout(()=>dest.classList.remove('targeted'),2200);return
  }
 }
@@ -214,12 +301,12 @@ function locateNote(id){
 function paint(){
  updateList();
  $('#me').textContent=nick?'✎ '+nick:'设置昵称';
- document.querySelectorAll('[data-count]').forEach(e=>{const n=days[active][4][+e.dataset.count][1],c=data.filter(x=>x.kind==='note'&&x.topic===topicOf(active,n)).length;e.textContent=c?' · '+c+' 条留言':''});
+ document.querySelectorAll('[data-count]').forEach(e=>{const n=days[active][4][+e.dataset.count][1],c=data.filter(x=>x.kind==='note'&&x.topic===topicOf(active,n)).length;e.textContent=c?String(c):''});
  document.querySelectorAll('.panel').forEach(p=>{
- const {kind,topic}=p.dataset,rows=data.filter(x=>x.kind===kind&&x.topic===topic);
+ const {kind,topic}=p.dataset,rows=data.filter(x=>x.kind===kind&&x.topic===topic);if(kind==='note')$('#noteCount').textContent=rows.length+' 条留言';
  let html=rows.map(card).join('')||'<div class="muted">'+(online?{note:'还没有留言',dish:'菜式待定，来报第一道菜吧。'}[kind]:'等待同步…')+'</div>';
  if(kind==='dish'){const list=[...new Set(rows.flatMap(r=>r.ingredients.split(/[、,，;；\n]/)).map(x=>x.trim()).filter(Boolean))];if(list.length)html+='<div class="card"><b>采购清单</b><br>'+esc(list.join('、'))+'</div>'}
- const box=p.querySelector('.records');if(box.innerHTML!==html)box.innerHTML=html
+ const box=p.querySelector('.records');if(box.innerHTML!==html)box.innerHTML=html;if(p.dataset.bottom){box.scrollTop=box.scrollHeight;delete p.dataset.bottom}
  })
 }
 async function request(path,method='GET',obj){
@@ -241,7 +328,7 @@ async function save(method,r,body,extra=''){
  }catch(e){toast(e.message.includes('相同')?e.message:'未确认保存，请刷新后核对');return false}
  finally{busy=false;refresh()}
 }
-function clearForm(f){f.reset();delete f.dataset.edit;f.querySelector('[data-cancel]').hidden=true;const b=f.querySelector('.submit');if(b.dataset.label)b.textContent=b.dataset.label}
+function clearForm(f){f.reset();if(f.querySelector('textarea'))f.querySelector('textarea').style.height='';delete f.dataset.edit;f.querySelector('[data-cancel]').hidden=true;const b=f.querySelector('.submit');if(b.dataset.label)b.textContent=b.dataset.label}
 document.addEventListener('submit',async e=>{
  const f=e.target;if(!f.matches('.entry'))return;e.preventDefault();if(!nick)return ask();
  const {kind,topic}=f.closest('.panel').dataset,obj=Object.fromEntries(new FormData(f));for(const k in obj)obj[k]=obj[k].trim();
@@ -249,11 +336,12 @@ document.addEventListener('submit',async e=>{
  const r=data.find(x=>x.id===f.dataset.edit);
  if(f.dataset.edit&&(!r||r.nick!==nick))return toast('内容或昵称已变化，请取消编辑');
  const btn=f.querySelector('.submit');btn.disabled=true;
- if(await save(r?'PATCH':'POST',r,r?obj:{kind,topic,nick,...obj}))clearForm(f);
+ if(await save(r?'PATCH':'POST',r,r?obj:{kind,topic,nick,...obj})){clearForm(f);if(kind==='note'&&!r)f.closest('.panel').dataset.bottom='1'}
  btn.disabled=false
 });
 document.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b)return;
+ if(b.hasAttribute('data-comments'))return openComments(+b.dataset.comments);
  if(b.dataset.note)return locateNote(b.dataset.note);
  if(b.dataset.go){if(drawer.open)drawer.close();const k=b.dataset.go,[i,n]=stops[k];if(active!==i)select(i);
  const p=$('[data-kind="'+k+'"]');p.closest('details').open=true;sync();p.scrollIntoView({block:'start'});return}
@@ -281,7 +369,7 @@ refresh();connect();if(!nick)ask();
 
 days.forEach(([date,week,name],i)=>{const b=document.createElement('button');b.innerHTML='<b>'+date+'</b>'+week+'·'+name;b.onclick=()=>{const pinned=tabs.getBoundingClientRect().top<=1;select(i);if(pinned)tabs.scrollIntoView()};tabs.append(b)});
 function select(i){active=i;const [date,week,name,title,rows]=days[i];Array.from(tabs.children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j));$('#day').textContent='DAY 0'+(i+1)+'　/　'+week;$('.bar h2').textContent=title;
-$('article').innerHTML=rows.map(([t,n,d,m],j)=>'<details'+(expanded[i].has(j)?' open':'')+'><summary><time>'+t+'</time><span class="dot"></span><b>'+n+'<em data-count="'+j+'"></em></b></summary><div class="info"><p>'+d+'</p>'+(extras[n]?'<p>'+extras[n]+'</p>':'')+amap(places[n]||m)+sectionPanel(n,j)+'</div></details>').join('');
+$('article').innerHTML=rows.map(([t,n,d,m],j)=>'<details'+(expanded[i].has(j)?' open':'')+'><summary><time>'+t+'</time><span class="dot"></span><b>'+n+'</b></summary><div class="info"><p>'+d+'</p>'+(extras[n]?'<p>'+extras[n]+'</p>':'')+'<div class="chips">'+amap(places[n]||m)+'<button data-comments="'+j+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a9 8.5 0 0 1-12.6 7.8L3 21l1.5-5A9 8.5 0 1 1 21 11.5Z"/></svg>留言<span data-count="'+j+'"></span></button></div>'+sectionPanel(n,j)+'</div></details>').join('');
 sync();paint();
 $('#prev').style.visibility=i?'visible':'hidden';$('#next').textContent=i===4?'回到第一天 ↺':'后一天 →';}
 function shift(n){select((active+n+5)%5);tabs.scrollIntoView({block:'start'})}
