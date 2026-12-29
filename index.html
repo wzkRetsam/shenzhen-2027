@@ -298,7 +298,7 @@ setInterval(()=>{if(!document.hidden&&!busy)refresh()},30000);
 refresh();connect();if(!nick)ask();
 
 days.forEach(([date,week,name],i)=>{const b=document.createElement('button');b.innerHTML='<b>'+date+'</b>'+week+'·'+name;b.onclick=()=>{const pinned=tabs.getBoundingClientRect().top<=1;select(i);if(pinned)tabs.scrollIntoView()};tabs.append(b)});
-function select(i){active=i;const [date,week,name,title,rows]=days[i];Array.from(tabs.children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j));$('#day').textContent='DAY 0'+(i+1)+'　/　'+week;$('h2').textContent=title;
+function select(i){active=i;const [date,week,name,title,rows]=days[i];Array.from(tabs.children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j));$('#day').textContent='DAY 0'+(i+1)+'　/　'+week;$('.bar h2').textContent=title;
 $('article').innerHTML=rows.map(([t,n,d,m],j)=>'<details'+(expanded[i].has(j)?' open':'')+'><summary><time>'+t+'</time><span class="dot"></span><b>'+n+'<em data-count="'+j+'"></em></b></summary><div class="info"><p>'+d+'</p>'+(extras[n]?'<p>'+extras[n]+'</p>':'')+amap(places[n]||m)+sectionPanel(n,j)+'</div></details>').join('');
 sync();paint();
 $('#prev').style.visibility=i?'visible':'hidden';$('#next').textContent=i===4?'回到第一天 ↺':'后一天 →';}
